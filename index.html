@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f2eb" />
+    <meta
+      name="description"
+      content="A calm, charming spot-the-difference game. Take a closer look and find what changed."
+    />
+    <title>Little Details — Find the Differences</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./game.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Little Details home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>little details</span>
+        </a>
+        <div class="topbar-actions">
+          <div class="best-score" aria-label="Personal best score">
+            <span class="best-icon" aria-hidden="true">✦</span>
+            <span><small>PERSONAL BEST</small><strong id="best-score">0</strong></span>
+          </div>
+          <button class="icon-button" id="sound-toggle" type="button" aria-label="Mute sounds" title="Mute sounds">
+            <span id="sound-icon" aria-hidden="true">♪</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro-row" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">A LITTLE PAUSE FOR YOUR EYES</p>
+          <h1 id="page-title">Find the <em>differences.</em></h1>
+          <p class="intro-copy">Two almost-identical moments. A few little details have wandered off.</p>
+        </div>
+        <div class="round-badge" aria-hidden="true">
+          <span>LOOK</span><span class="badge-star">✳</span><span>CLOSER</span>
+        </div>
+      </section>
+
+      <nav class="level-picker" id="level-picker" aria-label="Choose a level"></nav>
+
+      <section class="game-card" aria-label="Find the differences game">
+        <div class="game-toolbar">
+          <div class="scene-heading">
+            <span class="scene-kicker" id="scene-kicker">LEVEL 01</span>
+            <h2 id="scene-title">The flower garden</h2>
+          </div>
+          <div class="game-stats">
+            <div class="stat-pill find-stat">
+              <span class="stat-icon" aria-hidden="true">◎</span>
+              <span><strong id="found-count">0</strong><small>FOUND</small></span>
+            </div>
+            <div class="stat-pill time-stat" id="timer-pill">
+              <span class="stat-icon" aria-hidden="true">◷</span>
+              <span><strong id="timer">03:00</strong><small>TIME LEFT</small></span>
+            </div>
+            <div class="stat-pill score-stat">
+              <span class="stat-icon" aria-hidden="true">✦</span>
+              <span><strong id="score">0000</strong><small>POINTS</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-label="Differences found">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="picture-pair" id="picture-pair">
+          <div class="picture-panel" data-side="left">
+            <span class="image-label">A</span>
+            <div class="scene-image-wrap">
+              <img id="image-left" alt="Scene A: look carefully for differences" draggable="false" />
+              <div class="markers" id="markers-left" aria-hidden="true"></div>
+              <button class="image-hitarea" type="button" aria-label="Look for differences in scene A"></button>
+            </div>
+            <p class="picture-caption"><span class="caption-dot"></span>THE ORIGINAL</p>
+          </div>
+          <div class="pair-divider" aria-hidden="true"><span>VS</span></div>
+          <div class="picture-panel" data-side="right">
+            <span class="image-label">B</span>
+            <div class="scene-image-wrap">
+              <img id="image-right" alt="Scene B: look carefully for differences" draggable="false" />
+              <div class="markers" id="markers-right" aria-hidden="true"></div>
+              <button class="image-hitarea" type="button" aria-label="Look for differences in scene B"></button>
+            </div>
+            <p class="picture-caption"><span class="caption-dot caption-dot-lilac"></span>THE ALMOST-TWIN</p>
+          </div>
+          <div class="pause-veil" id="pause-veil" hidden>
+            <span class="pause-symbol" aria-hidden="true">Ⅱ</span>
+            <strong>Taking a little pause</strong>
+            <span>Your scene is waiting right here.</span>
+            <button class="button button-dark" id="resume-overlay" type="button">Continue playing</button>
+          </div>
+          <div class="result-veil" id="result-veil" hidden>
+            <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+              <span class="result-sparkle" id="result-sparkle" aria-hidden="true">✳</span>
+              <p class="eyebrow" id="result-eyebrow">A LOVELY EYE FOR DETAIL</p>
+              <h2 id="result-title">Beautifully spotted!</h2>
+              <p id="result-copy">You found every little difference.</p>
+              <div class="reward-line"><span>THIS ROUND</span><strong id="round-score">+0 points</strong></div>
+              <button class="button button-dark" id="next-level" type="button">Next little scene <span aria-hidden="true">→</span></button>
+              <button class="text-button" id="retry-level" type="button">Play this scene again</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-footer">
+          <div class="difference-count" aria-live="polite">
+            <span class="count-mark" aria-hidden="true">✳</span>
+            <span><strong id="remaining-count">5</strong> differences left to find</span>
+          </div>
+          <div class="control-group">
+            <button class="button button-soft" id="hint-button" type="button">
+              <span aria-hidden="true">✧</span> Hint <span class="hint-count" id="hint-count">3</span>
+            </button>
+            <button class="button button-soft" id="pause-button" type="button">
+              <span aria-hidden="true">Ⅱ</span> Pause
+            </button>
+            <button class="button button-quiet" id="restart-button" type="button" aria-label="Restart level">
+              <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>Made for curious eyes <span aria-hidden="true">♡</span></span>
+        <span>Take your time. The details aren't going anywhere.</span>
+      </footer>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
